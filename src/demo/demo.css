@@ -1,0 +1,160 @@
+:root {
+  color-scheme: light;
+  font-family: Atkinson Hyperlegible Next, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  color: #24372c;
+  background: #f5f2e4;
+  --dark: #204d37;
+  --card: #fffdf4;
+  --line: #d7dec9;
+  --wash: #e8eddf;
+  --warning: #793c23;
+  --focus: #89531c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--dark); }
+button, input, select { font: inherit; }
+button, input, select, a { -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+.top-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 15px max(20px, calc((100% - 800px) / 2));
+  background: #f7f7ec;
+  border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--dark); font-weight: 820; line-height: 1.4; text-decoration: none; }
+.world {
+  margin-inline-end: auto;
+  border: 1px solid #a7b699;
+  border-radius: 20px;
+  padding: 5px 11px;
+  white-space: nowrap;
+  color: var(--dark);
+  font-weight: 680;
+  font-size: .86rem;
+}
+.quiet-link, .care-link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .15em;
+}
+.care-link { color: #5c4024; background: #f6e8c9; font-weight: 750; }
+.care-link:hover { background: #eedaae; }
+.quiet-link:hover { background: #ecf0e4; }
+.game-settings { position: relative; }
+.game-settings > summary { min-height: 44px; padding: 10px 7px; font-size: .88rem; color: var(--dark); }
+.game-settings-menu {
+  position: absolute; z-index: 20; inset-block-start: calc(100% + 5px); inset-inline-end: 0;
+  display: grid; gap: 6px; min-width: 8.6rem; max-width: calc(100vw - 28px); padding: 8px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: 0 4px 14px #20372b2e;
+}
+.game-settings:not([open]) .game-settings-menu { display: none; }
+.game-settings-menu button, .game-settings-menu a { min-height: 44px; font-size: .9rem; text-align: center; }
+.game-settings-menu .quiet-link { justify-content: center; }
+
+main { max-width: 854px; margin-inline: auto; padding: clamp(22px, 6vw, 68px) 16px 20px; }
+.panel {
+  padding: clamp(18px, 4.3vw, 43px);
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 23px;
+  overflow-wrap: anywhere;
+}
+.hero { padding-bottom: 11px; }
+h1 { color: var(--dark); font-size: clamp(1.875rem, 5.2vw, 2.85rem); line-height: 1.24; margin: 0 0 12px; }
+h2 { margin: 28px 0 10px; font-size: 1.24rem; line-height: 1.4; color: var(--dark); }
+p { line-height: 1.65; margin: 0 0 12px; }
+.kicker { color: #466347; display: inline-block; font-size: .93rem; font-weight: 760; margin-block: 2px 10px; }
+.routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+button {
+  border-radius: 11px;
+  border: 1px solid #a8b89b;
+  background: #edf2e6;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px 14px;
+  color: var(--dark);
+  line-height: 1.45;
+  cursor: pointer;
+  text-align: left;
+}
+button:hover { background: #dce9d6; }
+button:active { background: #c9dec4; }
+button:disabled { opacity: .66; cursor: wait; }
+button.primary { border-color: var(--dark); background: var(--dark); color: #fffdf4; font-weight: 760; }
+button.primary:hover { background: #2e6348; }
+button.primary:active { background: #173b29; }
+:is(button, a, input, select, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.routes button { min-height: 62px; font-weight: 720; }
+button small, .history small { display: block; font-weight: 430; }
+.meta { margin-bottom: 10px; color: #45634e; font-weight: 730; }
+.muted { color: #4d6253; }
+.balance { display: block; font-size: 1.35rem; margin: 12px 0 8px; font-variant-numeric: tabular-nums; }
+.warning { color: var(--warning); background: #fbedd8; border-radius: 11px; padding: 10px 13px; }
+.warning:empty { display: none; }
+.warning-text { color: var(--warning); }
+.history { list-style: none; padding: 0; margin: 0; }
+.history li {
+  display: flex;
+  gap: 7px 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 8px;
+  line-height: 1.45;
+  border-block-start: 1px solid var(--line);
+}
+.history span:last-child { font-variant-numeric: tabular-nums; }
+.history li.first-change { background: #f6efcd; border-radius: 6px; }
+.details { margin-block: 13px; }
+summary { cursor: pointer; width: fit-content; max-width: 100%; padding: 9px 2px; line-height: 1.35; }
+.role-card { background: #e9f1e3; border-left: 3px solid #738769; padding: 12px 14px; border-radius: 8px; }
+.role-card p:last-child { margin-bottom: 0; }
+.comparison, .toolbox { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 13px; }
+.summary-note:empty { display: none; }
+.mini-map, .agenda, .stamps { margin: 6px 0; padding-inline-start: 23px; line-height: 1.65; }
+.mini-map .map-current, .stamps .earned { color: var(--dark); font-weight: 750; }
+.custom-setup {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  max-width: 500px;
+  padding: 8px 0;
+}
+.field { display: grid; gap: 4px; width: min(100%, 330px); }
+.inline-field { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; min-height: 42px; }
+input:not([type=checkbox]), select {
+  width: 100%;
+  min-height: 42px;
+  max-width: 100%;
+  color: var(--dark);
+  background: #fffef8;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #889a7c;
+}
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--dark); }
+progress { accent-color: var(--dark); width: min(100%, 450px); }
+.pilot-observation { max-width: 852px; margin-inline: auto; padding: 0 17px 6px; color: #4d6253; font-size: .875rem; }
+.pilot-observation .actions { margin: 7px 0; }
+.pilot-observation #pilot-status:empty { display: none; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; padding: 9px 17px 23px; max-width: 852px; margin-inline: auto; color: #4d6253; font-size: .875rem; }
+@media (max-width: 500px) {
+  .top-bar { padding-inline: 13px; gap: 3px 7px; }
+  .brand { min-height: 40px; display: inline-flex; align-items: center; }
+  .top-bar .quiet-link, .top-bar .care-link { padding-inline: 5px; font-size: .85rem; }
+  main { padding-inline: 10px; }
+  .actions :is(button, a) { width: 100%; }
+}
+@media (max-width: 360px) {
+  .top-bar { padding-block: 6px; }
+}

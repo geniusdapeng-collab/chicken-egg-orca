@@ -1,0 +1,13 @@
+<view class="screen">
+  <view class="header"><text class="eyebrow">真实世界</text><text class="h1">{{isNew ? '建立个人账号' : '登录个人账号'}}</text></view>
+  <form class="card" bindsubmit="submit">
+    <label wx:if="{{isNew}}">昵称<input name="name" placeholder="如何称呼你" maxlength="60"/></label>
+    <label>邮箱<input name="email" placeholder="账号邮箱" maxlength="254"/></label>
+    <label>密码<input name="password" password="true" maxlength="256" value="{{passwordInput}}" placeholder="请输入账号密码"/></label>
+    <checkbox-group wx:if="{{isNew}}" bindchange="consent"><label><checkbox value="adult" checked="{{adult}}"/>我已年满 18 周岁</label></checkbox-group>
+    <view wx:if="{{error}}" class="error" role="alert">{{error}}</view>
+    <button class="primary" form-type="submit" hover-class="pressed" loading="{{busy}}" disabled="{{busy || !origin}}">{{isNew ? '注册并进入' : '登录'}}</button>
+    <button bindtap="changeMode" hover-class="pressed" disabled="{{busy}}">{{isNew ? '我有账号' : '创建新账号'}}</button>
+    <text wx:if="{{!origin}}" class="detail">此版本尚未配置服务地址。可以返回体验演练入口。</text>
+  </form>
+</view>

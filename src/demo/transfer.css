@@ -1,0 +1,148 @@
+.transfer-panel {
+  --question-ink: #2f3c32;
+  --question-paper: #fdf7e6;
+  --question-border: #9c9472;
+  --question-accent: #405b47;
+  display: grid;
+  gap: 1rem;
+  color: var(--question-ink);
+}
+
+.transfer-panel p { margin: 0; }
+
+.transfer-cover {
+  display: flex;
+  align-items: end;
+  min-height: 7rem;
+  padding: 1.15rem;
+  isolation: isolate;
+  border-radius: 21px 16px 24px 17px;
+  background: linear-gradient(90deg, #fcf5e3 14%, #fcf5e3ed 48%, #fcf5e300 96%),
+    url("/art/pastoral-market.webp") right center / 72% auto no-repeat, #fcf5e3;
+}
+
+.transfer-cover h1 { margin: 0; text-wrap: balance; }
+
+.transfer-card,
+.transfer-sheet,
+.transfer-answer,
+.transfer-hint {
+  padding: clamp(.8rem, 2vw, 1.35rem);
+  background: linear-gradient(150deg, #fff9ed, var(--question-paper));
+  border: 1px solid var(--question-border);
+  border-radius: 20px 16px 17px 15px;
+}
+
+.transfer-card {
+  display: grid;
+  justify-items: start;
+  gap: .7rem;
+}
+
+.transfer-card h2, .transfer-sheet legend { margin: 0; color: #414b36; }
+.transfer-card h2 { font-size: 1.2rem; }
+.transfer-sheet legend { padding: 0 .4rem; font-weight: 700; }
+
+.transfer-case-list,
+.transfer-question {
+  display: grid;
+  gap: .85rem;
+  padding: 0;
+  margin: 0;
+}
+
+.transfer-case-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+
+.transfer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.transfer-materials { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+
+.transfer-panel button {
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: .6rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 13px 11px 12px 11px;
+  color: #fff9ed;
+  background: var(--question-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.transfer-panel > button { justify-self: start; }
+.transfer-panel button.transfer-secondary { border-color: var(--question-border); color: var(--question-ink); background: #faf2db; }
+.transfer-panel button:hover:not(:disabled) { background: #314e3a; }
+.transfer-panel button.transfer-secondary:hover:not(:disabled) { background: #eeebd2; }
+.transfer-panel .transfer-materials button[aria-pressed="true"] { border-color: #829467; background: #e5ead2; }
+.transfer-panel button:active:not(:disabled) { box-shadow: inset 0 2px 4px #1f2b283b; }
+.transfer-panel button:focus-visible, .transfer-panel input:focus-visible, .transfer-line:focus-within { outline: 2px solid #3f6749; outline-offset: 3px; }
+.transfer-panel button:disabled { opacity: .64; cursor: default; }
+
+.transfer-line {
+  min-block-size: 44px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: .7rem;
+  padding: .55rem .65rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.transfer-line + .transfer-line { margin-top: .2rem; }
+.transfer-line:hover { background: #f0eed7; }
+.transfer-line:has(input:checked) { border-color: #8b9b73; background: #e5ead2; }
+.transfer-line:has(input:disabled) { cursor: default; }
+.transfer-line input { accent-color: var(--question-accent); inline-size: 1.1rem; block-size: 1.1rem; margin: 0; }
+
+.transfer-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: .65rem;
+}
+
+.transfer-fields label { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem .5rem; }
+.transfer-fields input {
+  grid-row: 2;
+  inline-size: 100%;
+  min-width: 0;
+  min-block-size: 44px;
+  padding: .5rem;
+  border: 1px solid var(--question-border);
+  border-radius: 8px;
+  color: var(--question-ink);
+  background: #fffcf3;
+  font: inherit;
+}
+.transfer-fields small { grid-row: 2; color: #515d4d; }
+.transfer-note { color: #505a48; }
+.transfer-result, .transfer-status { font-weight: 700; color: #385840; }
+.transfer-answer { background: #edf0d9; }
+.transfer-hint { background: #f3edcf; }
+.transfer-validation, .transfer-notice { color: #723d2d; }
+.transfer-validation:empty { display: none; }
+
+@media (max-width: 520px) {
+  .transfer-panel { gap: .8rem; }
+  .transfer-cover {
+    min-height: 4.5rem;
+    padding: .65rem;
+    background: linear-gradient(90deg, #fcf5e3 18%, #fcf5e3ee 57%, #fcf5e320 100%),
+      url("/art/pastoral-market.webp") right center / 90% auto no-repeat, #fcf5e3;
+  }
+  .transfer-card, .transfer-sheet { min-inline-size: 0; }
+  .transfer-line { padding-inline: .35rem; }
+  .transfer-actions { gap: .55rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduce-motion="1"]) .transfer-line {
+    transition: background-color .16s ease, border-color .16s ease;
+  }
+}

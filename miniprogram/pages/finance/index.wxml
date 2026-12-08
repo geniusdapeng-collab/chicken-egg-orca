@@ -1,0 +1,23 @@
+<view class="screen">
+  <view class="header"><text class="eyebrow">真实世界</text><text class="h1">{{title}}</text></view>
+  <view wx:if="{{!authenticated}}" class="card">
+    <text>当前会话已关闭，请登录后查看原账。</text>
+    <button bindtap="login" hover-class="pressed">去登录</button>
+  </view>
+  <block wx:else>
+    <view wx:if="{{detail}}" class="card detail">{{detail}}</view>
+    <view wx:if="{{error}}" class="error" role="alert">{{error}}</view>
+    <view class="card">
+      <text wx:if="{{!busy && !rows.length}}" class="detail">{{empty}}</text>
+      <block wx:for="{{rows}}" wx:key="id">
+        <view class="row">
+          <view class="wrap"><text>{{item.name}}</text><text class="muted detail">{{item.meta}}</text></view>
+          <text wx:if="{{item.amount}}">{{item.amount}}</text>
+        </view>
+        <button wx:if="{{item.type}}" bindtap="open" data-id="{{item.id}}" data-type="{{item.type}}" hover-class="pressed">查看 {{item.name}}</button>
+      </block>
+      <button wx:if="{{nextCursor}}" bindtap="next" loading="{{busy}}" disabled="{{busy}}" hover-class="pressed">继续查看</button>
+      <button bindtap="refresh" loading="{{busy}}" disabled="{{busy}}" hover-class="pressed">重新查询</button>
+    </view>
+  </block>
+</view>

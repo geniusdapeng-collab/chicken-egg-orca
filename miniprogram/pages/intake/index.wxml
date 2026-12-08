@@ -1,0 +1,55 @@
+<view class="screen">
+  <view class="header"><text class="eyebrow">真实世界</text><text class="h1">快速记账</text></view>
+  <view wx:if="{{!authenticated}}" class="card">
+    <text>登录后可以保存自己的草稿。</text>
+    <button bindtap="goLogin" hover-class="pressed">去登录</button>
+  </view>
+  <block wx:else>
+    <view wx:if="{{error}}" class="error" role="alert">{{error}}</view>
+    <view wx:if="{{hint}}" class="card detail" role="status">{{hint}}</view>
+    <view class="card">
+      <text class="h2">填写或识别本次说明</text>
+      <textarea class="field" value="{{text}}" data-field="text" bindinput="inputField" disabled="{{busy}}" maxlength="2000" auto-height placeholder="例如：今天买菜花了 86.50 元" aria-label="记账说明"/>
+      <button bindtap="extract" disabled="{{busy || recording}}" hover-class="pressed">从文字提取草稿字段</button>
+      <text wx:if="{{preferences && !preferences.media}}" class="detail">当前服务暂未开放截图和语音识别，可以继续用文字或手填。</text>
+      <block wx:if="{{preferences.media}}">
+        <button bindtap="changeMediaPreference" disabled="{{busy || recording}}" hover-class="pressed">{{preferences.mediaConsent ? '关闭识别权限' : '允许逐份确认后使用识别'}}</button>
+        <block wx:if="{{preferences.mediaConsent}}">
+          <button bindtap="chooseImage" disabled="{{busy || recording}}" hover-class="pressed">从相册选一张截图</button>
+          <button wx:if="{{!recording}}" bindtap="startAudio" disabled="{{busy}}" hover-class="pressed">录音（最多 20 秒）</button>
+          <button wx:else bindtap="stopAudio" hover-class="pressed">结束录音</button>
+          <button bindtap="chooseWav" disabled="{{busy || recording}}" hover-class="pressed">从微信聊天选 WAV</button>
+          <button bindtap="openPermissions" disabled="{{busy || recording}}" hover-class="pressed">检查微信麦克风权限</button>
+          <block wx:if="{{attachment}}">
+            <image wx:if="{{preview}}" class="preview" src="{{preview}}" mode="aspectFit" aria-label="本地待核对截图"/>
+            <text class="detail">{{attachment}}</text>
+            <checkbox-group bindchange="allowSingleFile">
+              <label class="check"><checkbox value="file" checked="{{consent}}" disabled="{{busy || recording}}"/>我已遮挡无关信息，同意把这一份材料提交给识别服务</label>
+            </checkbox-group>
+            <button bindtap="recognize" disabled="{{busy || !consent || recording}}" loading="{{busy}}" hover-class="pressed">识别这一份材料或重试原请求</button>
+            <button bindtap="removeFile" disabled="{{busy || recording}}" hover-class="pressed">移除这份材料</button>
+          </block>
+        </block>
+      </block>
+    </view>
+    <view class="card">
+      <text class="h2">核对草稿</text>
+      <button wx:if="{{!accounts.length}}" bindtap="load" disabled="{{busy || recording}}" hover-class="pressed">重新读取可用账户</button>
+      <text wx:if="{{!accounts.length}}" class="detail">先在工作台建立账户，再选择这笔收支的账户。</text>
+      <picker range="{{accountOptions}}" range-key="name" value="{{accountIndex}}" data-field="accountIndex" bindchange="inputField" disabled="{{busy || !accounts.length}}">
+        <view class="field">账户：{{accountOptions[accountIndex].name}}</view>
+      </picker>
+      <picker range="{{kinds}}" range-key="name" value="{{kindIndex}}" data-field="kindIndex" bindchange="inputField" disabled="{{busy}}">
+        <view class="field">类型：{{kinds[kindIndex].name}}</view>
+      </picker>
+      <picker mode="date" value="{{date}}" data-field="date" bindchange="inputField" disabled="{{busy}}">
+        <view class="field">日期：{{date || '请选择'}}</view>
+      </picker>
+      <button bindtap="setToday" disabled="{{busy}}" hover-class="pressed">日期填今天</button>
+      <label>事项<input value="{{description}}" data-field="description" bindinput="inputField" maxlength="160" disabled="{{busy}}" placeholder="例如：采购食材"/></label>
+      <label>金额（元）<input value="{{amount}}" data-field="amount" bindinput="inputField" maxlength="14" disabled="{{busy}}" type="digit" placeholder="例如：86.50"/></label>
+      <button class="primary" bindtap="saveDraft" disabled="{{busy || !accounts.length || recording}}" loading="{{busy}}" hover-class="pressed">保存待核对草稿</button>
+      <button wx:if="{{savedId}}" bindtap="goDraft" hover-class="pressed">查看已保存草稿</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2efe1">
+  <title>小鸡下蛋 ORCA｜小鸡赶集</title>
+  <link rel="stylesheet" href="/ritual.css">
+  <script type="module" src="/ritual-ui.mjs"></script>
+</head>
+<body>
+  <header class="ritual-header">
+    <a class="ritual-brand" href="/"><img src="/art/chick.webp" width="36" height="36" alt="">小鸡下蛋 ORCA</a>
+    <span class="world-label">平行世界</span>
+    <details id="ritual-settings">
+      <summary>设置与入口</summary>
+      <div class="settings-menu">
+        <label><input id="ritual-motion" type="checkbox"> 减少动效</label>
+        <label><input id="ritual-sound" type="checkbox"> 游戏音效</label>
+        <label id="ritual-model-setting" hidden><input id="ritual-model" type="checkbox"> 允许把本轮自由表达发给 DeepSeek</label>
+        <a href="/market">旧版赶集与首周小院</a>
+        <a href="/?mode=story">故事模式</a>
+        <a href="/finance">真实账本</a>
+      </div>
+    </details>
+  </header>
+  <main id="ritual-main" aria-busy="true">
+    <section class="ritual-intro">
+      <h1>小鸡赶集</h1>
+      <p>买下之前，先听听自己想要什么。</p>
+    </section>
+    <section id="ritual-entry" class="ritual-entry ritual-scene" aria-labelledby="ritual-entry-title">
+      <div class="scene-hero entry-hero"><img src="/art/pastoral-market.webp" width="850" height="480" alt=""></div>
+      <div class="scene-details">
+        <h2 id="ritual-entry-title">今天想去哪儿？</h2>
+        <p>用游戏币练习取舍，或去自己的家庭账本记一笔。</p>
+        <div class="ritual-entry-actions">
+          <button id="ritual-start" type="button" disabled>开始模拟演练</button>
+          <a href="/finance">打开真实账本</a>
+        </div>
+        <p id="ritual-entry-status" class="ritual-status" role="status">正在读取存档。</p>
+      </div>
+    </section>
+    <div id="ritual-legacy" class="legacy-note" hidden>
+      <p>这台设备已有旧版存档。可以原样续玩，或开始一局独立的模拟演练。</p>
+      <a href="/market">继续旧版赶集</a><a href="/?mode=story">打开故事存档</a>
+      <button id="ritual-new-demo" type="button">开始独立演练</button>
+    </div>
+    <div id="ritual-wallet" class="wallet" hidden></div>
+    <div id="ritual-performance" class="performance" hidden>
+      <div id="ritual-coins" class="coins" aria-hidden="true"></div>
+      <button id="ritual-skip-animation" type="button">跳过演出</button>
+    </div>
+    <div id="ritual-layout" class="ritual-layout" hidden>
+      <div class="scene-column">
+        <section id="ritual-scene" class="ritual-scene initial-scene" aria-label="当前场景">
+          <div class="scene-hero entry-hero"><img src="/art/pastoral-market.webp" width="850" height="480" alt=""><div class="entry-shadow"></div></div>
+          <div class="scene-story"><img class="scene-mascot" src="/art/chick.webp" width="80" height="80" alt="小鸡"><p>小鸡拍拍空钱袋，有句话想先问你。</p></div>
+        </section>
+        <section id="ritual-plan" class="player-plan" hidden></section>
+      </div>
+      <section class="ritual-chat" aria-label="与小鸡对话">
+        <div class="chat-header"><div><h2 id="ritual-role">小鸡</h2><span id="ritual-node">入场</span></div><a href="#ritual-journal">回看</a></div>
+        <ol id="ritual-thread" class="ritual-thread"></ol>
+        <div id="ritual-options" class="ritual-options"></div>
+        <span id="ritual-announce" class="sr-only" aria-live="polite"></span>
+        <p id="ritual-status" class="ritual-status" role="status">正在打开集市。</p>
+        <button id="ritual-retry" type="button" hidden>重新读取</button>
+        <form id="ritual-compose" class="ritual-compose">
+          <label class="sr-only" for="ritual-input">说说你的想法</label>
+          <textarea id="ritual-input" rows="1" maxlength="1000" placeholder="说说你的想法…" disabled></textarea>
+          <button id="ritual-send" type="submit" disabled>发送</button>
+        </form>
+        <p id="ritual-model-note" class="model-note" hidden>想使用真实 AI，可在上方设置里同意发送本轮文字。</p>
+      </section>
+    </div>
+    <details id="ritual-market" class="ritual-market" hidden>
+      <summary>浏览其他摊位</summary>
+      <div id="ritual-market-items" class="market-items"></div>
+    </details>
+    <details id="ritual-journal" class="ritual-journal" hidden>
+      <summary>图册 · 对话和小票</summary>
+      <div id="ritual-history"></div>
+      <form id="ritual-privacy" class="history-controls" hidden>
+        <button id="ritual-export" type="button">导出我的图册</button>
+        <button id="ritual-stop-memory" type="button">停用愿望引用</button>
+        <details><summary>清除对话</summary>
+          <p>移除对话和引用，保留模拟余额、小票和钱袋里已存的愿望。</p>
+          <button id="ritual-clear" type="button">确认清除对话</button>
+        </details>
+      </form>
+    </details>
+  </main>
+  <footer class="ritual-footer"><a href="/market">快速赶集</a><a href="/?mode=story">故事模式</a><a href="/finance">真实账本</a></footer>
+  <noscript>请打开 JavaScript 进入模拟集市。<a href="/finance">真实账本</a></noscript>
+</body>
+</html>

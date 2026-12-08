@@ -1,0 +1,7 @@
+{
+  "projectname": "chicken-egg-orca",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": { "es6": true, "urlCheck": true, "minified": true },
+  "packOptions": { "ignore": [{ "type": "file", "value": "README.md" }] }
+}

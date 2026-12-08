@@ -1,0 +1,9 @@
+<view class="screen">
+  <view class="header"><text class="eyebrow">真实世界</text><text class="h1">{{title || '来源详情'}}</text></view>
+  <view wx:if="{{error}}" class="error" role="alert">{{error}}</view>
+  <view wx:if="{{rows.length}}" class="card">
+    <text class="h2">{{headline}}</text>
+    <view class="row" wx:for="{{rows}}" wx:key="label"><text>{{item.label}}</text><text class="wrap" selectable="true">{{item.value}}</text></view>
+  </view>
+  <button wx:if="{{title}}" bindtap="refresh" loading="{{busy}}" disabled="{{busy}}" hover-class="pressed">更新来源</button>
+</view>

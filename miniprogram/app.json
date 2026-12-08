@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/home/index", "pages/login/index", "pages/finance/index", "pages/intake/index", "pages/drill/index", "pages/game/index"],
+  "window": {
+    "backgroundColor": "#f5f2e7",
+    "navigationBarBackgroundColor": "#f5f2e7",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "小鸡下蛋"
+  },
+  "networkTimeout": { "request": 15000 },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,37 @@
+<view class="screen">
+  <view class="header">
+    <text class="eyebrow">小鸡下蛋</text>
+    <text class="h1">守住想做的事</text>
+    <text class="subtitle">用同一份钱再过一遍，也可以回来把日子过明白。</text>
+  </view>
+  <view class="card">
+    <text class="eyebrow sim">平行世界</text>
+    <text class="h2">用演练数字做决定</text>
+    <button hover-class="pressed" bindtap="play">去发薪地图</button>
+  </view>
+  <view class="card">
+    <text class="eyebrow">真实世界</text>
+    <text class="h2">{{title || '我的家庭账本'}}</text>
+    <button wx:if="{{!user}}" class="primary" hover-class="pressed" bindtap="doLogin">登录或建立个人账号</button>
+    <block wx:else>
+      <button wx:if="{{!loaded}}" hover-class="pressed" loading="{{busy}}" disabled="{{busy}}" bindtap="refresh">重新查询账本</button>
+      <button wx:elif="{{needsHousehold}}" class="primary" hover-class="pressed" loading="{{busy}}" disabled="{{busy}}" bindtap="boot">建立我的家庭账本</button>
+      <block wx:else>
+        <text class="money">{{amount}}</text>
+        <text class="detail">{{due}}</text>
+        <text class="subtitle" wx:if="{{asOf}}">数据截至 {{asOf}}</text>
+        <view class="grid">
+          <button data-view="ledger" bindtap="shortcut" hover-class="pressed">账本与凭证</button>
+          <button data-view="calendar" bindtap="shortcut" hover-class="pressed">14 天现金日历</button>
+          <button bindtap="intake" hover-class="pressed">快速记账</button>
+          <button data-view="drafts" bindtap="shortcut" hover-class="pressed">记账草稿</button>
+          <button data-view="goals" bindtap="shortcut" hover-class="pressed">目标鸡与收益</button>
+          <button data-view="inbox" bindtap="shortcut" hover-class="pressed">站内提醒</button>
+          <button data-view="care" bindtap="shortcut" hover-class="pressed">照护优先</button>
+        </view>
+      </block>
+      <button disabled="{{busy}}" bindtap="logout" hover-class="pressed">退出 {{user}}</button>
+    </block>
+    <view wx:if="{{error}}" class="error" role="alert">{{error}}</view>
+  </view>
+</view>

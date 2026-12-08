@@ -1,0 +1,4 @@
+{
+  "desc": "财务页面不用于索引",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

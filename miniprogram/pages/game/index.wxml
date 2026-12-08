@@ -1,0 +1,43 @@
+<view class="screen">
+  <view class="header"><text class="eyebrow sim">平行世界</text><text class="h1">再过一次发薪月</text></view>
+  <view wx:if="{{error}}" class="error" role="alert">{{error}}</view>
+  <view class="card">
+    <view class="grid">
+      <button data-id="Y01" bindtap="changeDemo" disabled="{{busy}}" hover-class="pressed">外套券</button>
+      <button data-id="F01" bindtap="changeDemo" disabled="{{busy}}" hover-class="pressed">接龙课包</button>
+    </view>
+    <text wx:if="{{!demo}}" class="detail">先选一个场景，再查看模拟选择。</text>
+    <block wx:if="{{demo && !cloud}}">
+      <text class="h2 subtitle">{{demo.title}}</text><text class="detail">{{demo.intro}}</text>
+      <text class="subtitle">直接看演练例子</text>
+      <button wx:for="{{demo.outcomes}}" wx:key="id" data-id="{{item.id}}" bindtap="selectExample" hover-class="pressed">{{item.title}}</button>
+      <view wx:if="{{example}}" class="detail"><text class="money">{{example.amount}}</text>{{example.note}}</view>
+      <button wx:if="{{signedIn}}" class="primary" bindtap="start" loading="{{busy}}" disabled="{{busy}}" hover-class="pressed">建立一局并逐步选择</button>
+      <button wx:else bindtap="login" hover-class="pressed">登录后逐步试玩</button>
+    </block>
+  </view>
+  <view wx:if="{{cloud}}" class="card">
+    <text class="eyebrow sim">平行世界</text>
+    <text class="h2">{{cloud.title}}</text><text class="money">{{cloud.balance}}</text>
+    <text wx:if="{{cloud.shortfall}}" class="error detail">{{cloud.shortfall}}</text>
+    <block wx:if="{{cloud.next}}">
+      <text class="h2">{{cloud.next.day}} · {{cloud.next.label}}</text>
+      <button wx:for="{{cloud.next.options}}" wx:key="id" bindtap="choose" data-id="{{item.id}}" disabled="{{busy}}" hover-class="pressed">{{item.label}}</button>
+    </block>
+    <text wx:else class="detail">本分支已结算，可以回到发薪日重玩。</text>
+    <view wx:for="{{cloud.items}}" wx:key="id" class="row">
+      <view class="wrap"><text>{{item.description}}</text><text class="detail">{{item.day}}</text></view>
+      <text>{{item.amount}}</text>
+    </view>
+    <button bindtap="rewind" disabled="{{busy}}" hover-class="pressed">回到发薪日</button>
+    <button bindtap="reload" disabled="{{busy}}" hover-class="pressed">读取最新存档</button>
+    <button wx:for="{{cloud.actions}}" wx:key="id" bindtap="previewAction" data-id="{{item.id}}" disabled="{{busy}}" hover-class="pressed">预览带回 · {{item.title}}</button>
+  </view>
+  <view wx:if="{{preview}}" class="card">
+    <text class="eyebrow">真实世界 · 只读预览</text>
+    <text class="h2">{{preview.title}}</text><text class="detail">计划金额 {{preview.amount}}</text>
+    <text class="detail">当前可支用 {{preview.available}}</text>
+    <text class="detail">尚无真实待办及扣款。你可以在真实工作台核对后另行确认。</text>
+    <button bindtap="closePreview" hover-class="pressed">关闭预览</button>
+  </view>
+</view>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5efe3">
+    <title>小鸡下蛋｜小鸡赶集</title>
+    <link rel="stylesheet" href="/demo.css">
+    <link rel="stylesheet" href="/visuals.css">
+    <link rel="stylesheet" href="/story.css">
+    <link rel="stylesheet" href="/pastoral.css">
+    <link rel="stylesheet" href="/transfer.css">
+    <link rel="stylesheet" href="/market-first.css">
+    <link rel="stylesheet" href="/first-week.css">
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <header class="top-bar">
+      <a class="brand" href="/" aria-label="小鸡下蛋，回到赶集">小鸡下蛋</a>
+      <span class="world">游戏里</span>
+      <a class="care-link" href="/finance">家庭管家</a>
+      <details class="game-settings">
+        <summary aria-label="游戏设置">设置</summary>
+        <div class="game-settings-menu">
+          <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false">减少动效</button>
+          <button id="sound-toggle" class="motion-toggle" type="button" aria-pressed="false">游戏音效</button>
+          <a class="quiet-link" href="/finance">记我的真实账</a>
+        </div>
+      </details>
+    </header>
+    <main id="game" aria-busy="true">
+      <section class="panel">
+        <h1>小鸡赶集</h1>
+        <p>正在打开集市。</p>
+        <noscript>请开启 JavaScript 后试玩。你仍然可以打开游戏设置，进入真实工作台。</noscript>
+      </section>
+    </main>
+    <details id="pilot-observation" class="pilot-observation" hidden>
+      <summary>匿名试玩观察</summary>
+      <p>自愿分享本机的开局、结算和重生次数。开启后只在联网时发送行为类别、路线和随机编号。</p>
+      <div class="actions">
+        <button id="pilot-toggle" type="button">开启匿名观察</button>
+        <button id="pilot-link" type="button" hidden>同意关联本机已有观察记录</button>
+      </div>
+      <p id="pilot-status" role="status"></p>
+    </details>
+    <footer class="site-footer">
+      <span>试错可以重来，真账按凭证核对。</span>
+      <span id="save-status" role="status" aria-live="polite"></span>
+    </footer>
+  </body>
+</html>
